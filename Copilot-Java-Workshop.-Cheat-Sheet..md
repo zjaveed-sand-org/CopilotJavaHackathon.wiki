@@ -113,62 +113,73 @@ Please complete task 4 and 5 as they are very similar to task 3.
 ### 6. Jokes creator
 Prompt: @workspace #file:DemoResource.java  Create a new operation that call the API https://api.chucknorris.io/jokes/random and return the joke. Add error handling and use API Url as variable.
 
-@GET
-@Path("/chucknorris")
-@Produces(MediaType.TEXT_PLAIN)
-public String chucknorris() {
-    String apiUrl = "https://api.chucknorris.io/jokes/random";
-    Client client = ClientBuilder.newClient();
-    WebTarget target = client.target(apiUrl);
-    Response response = null;
-    try {
-        response = target.request(MediaType.APPLICATION_JSON).get();
-        ObjectMapper mapper = new ObjectMapper();
-        JsonNode root = mapper.readTree(response.readEntity(String.class));
-        return root.get("value").asText();
-    } catch (Exception e) {
-        e.printStackTrace();
-        return "Error occurred while fetching joke: " + e.getMessage();
-    } finally {
-        if (response != null) {
-            response.close();
+    @GET
+    @Path("/chucknorris")
+    @Produces(MediaType.TEXT_PLAIN)
+    public String chucknorris() {
+        String apiUrl = "https://api.chucknorris.io/jokes/random";
+        Client client = ClientBuilder.newClient();
+        WebTarget target = client.target(apiUrl);
+        Response response = null;
+        try {
+            response = target.request(MediaType.APPLICATION_JSON).get();
+            ObjectMapper mapper = new ObjectMapper();
+            JsonNode root = mapper.readTree(response.readEntity(String.class));
+            return root.get("value").asText();
+        } catch (Exception e) {
+            e.printStackTrace();
+            return "Error occurred while fetching joke: " + e.getMessage();
+        } finally {
+            if (response != null) {
+                response.close();
+            }
+            client.close();
         }
-        client.close();
     }
-}
 
+
+
+Please generate the test case as well. 
 
 ### 7. URL parsing
-
 Given a url as query parameter, parse it and return the protocol, host, port, path and query parameters. The response should be in Json format.
 
-Prompt: @workspace #file:DemoResource.java  create a new operation that take a Given a url as query parameter, parse it and return the protocol, host, port, path and query parameters. The response should be in Json format.
+This task is very interesting as we will be calling an external api. Please try different prompts. As its generative AI so, even same prompt could generate different code. 
 
-@GET
-@Path("/parseurl")
-@Produces(MediaType.APPLICATION_JSON)
-public Response parseUrl(@QueryParam("url") String url) {
-    Objects.requireNonNull(url, "url must not be null");
-    ObjectMapper mapper = new ObjectMapper();
-    try {
-        URL urlNode = new URL(url);
-        JsonNode root = mapper.createObjectNode();
-        ((ObjectNode) root).put("protocol", urlNode.getProtocol());
+Prompt: 
+`@workspace #file:DemoResource.java  create a new operation that take a Given a url as query parameter, parse it and return the protocol, host, port, path and query parameters. The response should be in Json format.`
+
+and the generated code is 
+   
+    
+
+    @GET
+    @Path("/parseurl")
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response parseUrl(@QueryParam("url") String url) {
+        Objects.requireNonNull(url, "url must not be null");
+        ObjectMapper mapper = new ObjectMapper();
+        try {
+            URL urlNode = new URL(url);
+            JsonNode root = mapper.createObjectNode();
+            ((ObjectNode) root).put("protocol", urlNode.getProtocol());
         ((ObjectNode) root).put("host", urlNode.getHost());
-        ((ObjectNode) root).put("port", urlNode.getPort());
-        ((ObjectNode) root).put("path", urlNode.getPath());
-        ((ObjectNode) root).put("query", urlNode.getQuery());
-        return Response.ok(root).build();
-    } catch (IOException e) {
-        e.printStackTrace();
+            ((ObjectNode) root).put("port", urlNode.getPort());
+            ((ObjectNode) root).put("path", urlNode.getPath());
+            ((ObjectNode) root).put("query", urlNode.getQuery());
+            return Response.ok(root).build();
+        } catch (IOException e) {
+            e.printStackTrace();
     }
-    // return http 500
+        // return http 500
     return Response.status(Response.Status.INTERNAL_SERVER_ERROR).build();
-}
+    }
+   
+
 
 
 Test
-@Test
+    @Test
     public void testParseUrlEndpoint () {
         given()
           .when().get("/parseurl?url=https://learn.microsoft.com/en-us/azure/aks/concepts-clusters-workloads?source=recommendations")
@@ -192,21 +203,24 @@ Test
 
 
 Docker Images: 
-Prompt 1: Build a Quarkus native image and the native executable using mvn command
-Build a Quarkus native image and the native executable using mvn command
+Prompt 1: 
+`Build a Quarkus native image and the native executable using mvn command`
+
  
-<img width="452" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/fc8e289e-40e6-4193-b0b3-c6edf806e26f">
+<img width="800" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/fc8e289e-40e6-4193-b0b3-c6edf806e26f">
 
-./mvnw package -Pnative
+    ./mvnw package -Pnative
 
 
 
-Prompt 2: how to build a docker file with Dockerfile.native-micro  and name it quarkus-native-micro
+Prompt 2: 
+`how to build a docker file with Dockerfile.native-micro  and name it quarkus-native-micro`
 
 docker build -f Dockerfile.native-micro -t quarkus-native-micro .
 
 Prompt3: 
-how to run a docker image with image name quarkus-native-micro 
-<img width="452" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/2bf25e77-b105-4f08-beda-9b4d0adb4517">
+`how to run a docker image with image name quarkus-native-micro `
+
+<img width="800" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/2bf25e77-b105-4f08-beda-9b4d0adb4517">
 
 docker run -p 8080:8080 quarkus-native-micro
