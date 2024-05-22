@@ -35,36 +35,39 @@ Before starting the lab, check the status of GitHub Copilot.
 <img width="800" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/fa38e47b-6d44-44c0-af73-8d6cd198e471">
 
 
+**In this task we have experienced GitHub Copilot auto completion based on the logic written as comments.**
 
 ### 2. Dates comparison
-New operation under /diffdates that calculates the difference between two dates. The operation should receive two dates as parameter in format dd-MM-yyyy and return the difference in days. 
+**In second task, we will focus on GitHub Copilot Chat.** 
+* Please write this prompt in the Copilot Chat windows. "New operation under /diffdates that calculates the difference between two dates. The operation should receive two dates as parameter in format dd-MM-yyyy and return the difference in days". 
 
  
-<img width="452" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/ca88a8bc-7bc9-40de-8351-2e76de1baf2c">
+<img width="800" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/ca88a8bc-7bc9-40de-8351-2e76de1baf2c">
 
-<img width="452" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/4da7d9b3-e80a-44e6-b6aa-09b8421ef526">
+* GitHub Copilot Chat will explain what it is generating as a code and will generate the code along with import statements. Please use insert into file icon to insert the code at the cursor location on the right side of coding file, DemoResource.Java.
 
-<img width="452" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/d9c88aec-4b23-4fe0-bf9e-03c15611bcbe">
+<img width="800" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/4da7d9b3-e80a-44e6-b6aa-09b8421ef526">
 
-<img width="452" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/7b7d8841-e1fd-4177-92d3-ef9021f33533">
+* Once you have incorporated the generated code by chat into your file, select the code and press "Command" and "i" to bring the GitHub Copilot inline tool. Write `/doc` into the chat inline tool. Copilot will now generate the documentation of the method. After reviewing it, click on accept. 
 
+<img width="800" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/d9c88aec-4b23-4fe0-bf9e-03c15611bcbe">
 
- 
+* As a best practice we do need to create a test case for our newly created method. Again select the method and right click to Copilot->Generate Tests.  Copilot will generate the test and will try to automatically locate the Test file for the current java file and  on 'accept' click will insert code into the right file. 
 
+<img width="800" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/7b7d8841-e1fd-4177-92d3-ef9021f33533">
 
- 
+* You can also ask copilot with the help of directives like @workspace and #file to ask where test cases are defined. 
 
- 
-
-
-
-@workspace #file:DemoResource.java where I can define test cases for the class. Also generate 3 test cases for diffDates method.
+` @workspace #file:DemoResource.java where I can define test cases for the class. Also generate 3 test cases for diffDates method. `
  
 
  
-<img width="452" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/6e3c55bf-2ce3-4768-9022-3f35c495d491">
+<img width="800" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/6e3c55bf-2ce3-4768-9022-3f35c495d491">
 
-<img width="452" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/e815dba2-b930-444b-8878-c51bf09ec336">
+
+* GitHub Copilot also tries to complete the processes by understanding the whole context. By keeping **DemoResource.Java** file open, open the test file and Copilot will automatically try to guess and generate the test methods. 
+ 
+<img width="800" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/e815dba2-b930-444b-8878-c51bf09ec336">
 
 
 
