@@ -72,9 +72,17 @@ Before starting the lab, check the status of GitHub Copilot.
 
 
 
-### 3. Validate the format of a spanish phone
+### 3. Validate the format of a Austrian phone
 
-Prompt: // Define a method that validates a austrain phone number. True if valid, false otherwise. Also include error handling for invalid phone number format.
+
+
+Now we have experienced both ways to interact with copilot. Now let us focus on our prompts. Try different prompts if you are not satisfy with the code generated. Be aware that is generative and not deterministic. So based on your prompts, it will generate the code. 
+
+**Prompt:** 
+`
+Define a method that validates a Austria phone number. True if valid, false otherwise. Also include error handling for invalid phone number format. `
+
+and the generated code is: 
 
 ***
     /**
@@ -97,8 +105,10 @@ Prompt: // Define a method that validates a austrain phone number. True if valid
     }
 ***
 
+Please also generate the test cases as we did in the last exercise. 
 
-
+### Task 4,5. 
+Please complete task 4 and 5 as they are very similar to task 3. 
 
 ### 6. Jokes creator
 Prompt: @workspace #file:DemoResource.java  Create a new operation that call the API https://api.chucknorris.io/jokes/random and return the joke. Add error handling and use API Url as variable.
