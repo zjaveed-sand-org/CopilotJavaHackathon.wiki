@@ -1,0 +1,203 @@
+### 1. Create the code to handle a simple GET request
+<img width="452" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/3e3d5ee6-1df3-4581-a5b8-7440db12021d">
+<img width="315" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/6b65a70e-4440-47d9-8acd-c2e41f532306">
+<img width="452" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/19e95063-ccf7-4c13-b64f-e137d3733c00">
+<img width="452" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/579959a7-ffa2-4c5e-9ac3-d8fb23e36b62">
+<img width="452" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/6fca545c-dc4a-43b1-a53e-c536e7461dfb">
+
+ 
+
+
+
+
+
+
+
+
+ 
+
+
+
+ 
+
+
+
+ 
+
+ 
+
+
+
+
+mvn quarkus:dev
+ 
+<img width="452" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/e9eebb29-0e03-4588-ad46-6156ef26885c">
+<img width="452" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/fa38e47b-6d44-44c0-af73-8d6cd198e471">
+
+
+
+ 
+
+
+
+### 2. Dates comparison
+New operation under /diffdates that calculates the difference between two dates. The operation should receive two dates as parameter in format dd-MM-yyyy and return the difference in days. 
+
+ 
+<img width="452" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/ca88a8bc-7bc9-40de-8351-2e76de1baf2c">
+
+<img width="452" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/4da7d9b3-e80a-44e6-b6aa-09b8421ef526">
+
+<img width="452" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/d9c88aec-4b23-4fe0-bf9e-03c15611bcbe">
+
+<img width="452" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/7b7d8841-e1fd-4177-92d3-ef9021f33533">
+
+
+ 
+
+
+ 
+
+ 
+
+
+
+@workspace #file:DemoResource.java where I can define test cases for the class. Also generate 3 test cases for diffDates method.
+ 
+
+ 
+<img width="452" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/6e3c55bf-2ce3-4768-9022-3f35c495d491">
+
+<img width="452" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/e815dba2-b930-444b-8878-c51bf09ec336">
+
+
+
+
+### 3. Validate the format of a spanish phone
+
+Prompt: // Define a method that validates a austrain phone number. True if valid, false otherwise. Also include error handling for invalid phone number format.
+
+***
+    /**
+        * Validates a phone number.
+        *
+        * @param phone the phone number to validate
+        * @return "true" if the phone number is valid, "false" otherwise
+        */
+    @GET
+    @Path("/validatephone")
+    @Produces(MediaType.TEXT_PLAIN)
+    public String validatephone(@QueryParam("phone") String phone) {
+        Objects.requireNonNull(phone, "phone must not be null");
+
+        if (phone.matches("\\+43[0-9]{1,4}")) {
+            return "true";
+        } else {
+            return "false";
+        }
+    }
+***
+
+
+
+
+### 6. Jokes creator
+Prompt: @workspace #file:DemoResource.java  Create a new operation that call the API https://api.chucknorris.io/jokes/random and return the joke. Add error handling and use API Url as variable.
+
+@GET
+@Path("/chucknorris")
+@Produces(MediaType.TEXT_PLAIN)
+public String chucknorris() {
+    String apiUrl = "https://api.chucknorris.io/jokes/random";
+    Client client = ClientBuilder.newClient();
+    WebTarget target = client.target(apiUrl);
+    Response response = null;
+    try {
+        response = target.request(MediaType.APPLICATION_JSON).get();
+        ObjectMapper mapper = new ObjectMapper();
+        JsonNode root = mapper.readTree(response.readEntity(String.class));
+        return root.get("value").asText();
+    } catch (Exception e) {
+        e.printStackTrace();
+        return "Error occurred while fetching joke: " + e.getMessage();
+    } finally {
+        if (response != null) {
+            response.close();
+        }
+        client.close();
+    }
+}
+
+
+### 7. URL parsing
+
+Given a url as query parameter, parse it and return the protocol, host, port, path and query parameters. The response should be in Json format.
+
+Prompt: @workspace #file:DemoResource.java  create a new operation that take a Given a url as query parameter, parse it and return the protocol, host, port, path and query parameters. The response should be in Json format.
+
+@GET
+@Path("/parseurl")
+@Produces(MediaType.APPLICATION_JSON)
+public Response parseUrl(@QueryParam("url") String url) {
+    Objects.requireNonNull(url, "url must not be null");
+    ObjectMapper mapper = new ObjectMapper();
+    try {
+        URL urlNode = new URL(url);
+        JsonNode root = mapper.createObjectNode();
+        ((ObjectNode) root).put("protocol", urlNode.getProtocol());
+        ((ObjectNode) root).put("host", urlNode.getHost());
+        ((ObjectNode) root).put("port", urlNode.getPort());
+        ((ObjectNode) root).put("path", urlNode.getPath());
+        ((ObjectNode) root).put("query", urlNode.getQuery());
+        return Response.ok(root).build();
+    } catch (IOException e) {
+        e.printStackTrace();
+    }
+    // return http 500
+    return Response.status(Response.Status.INTERNAL_SERVER_ERROR).build();
+}
+
+
+Test
+@Test
+    public void testParseUrlEndpoint () {
+        given()
+          .when().get("/parseurl?url=https://learn.microsoft.com/en-us/azure/aks/concepts-clusters-workloads?source=recommendations")
+          .then()
+             .statusCode(200)
+              .body("protocol", is("https"))
+              .body("host", is("learn.microsoft.com"))
+              .body("port", is(-1))
+              .body("path", is("/en-us/azure/aks/concepts-clusters-workloads"))
+              .body("query", is("source=recommendations"));
+    }
+
+    @Test
+    public void testParseUrlEndpointNoUrl () {
+        given()
+          .when().get("/parseurl")
+          .then()
+             .statusCode(500);
+    }
+
+
+
+Docker Images: 
+Prompt 1: Build a Quarkus native image and the native executable using mvn command
+Build a Quarkus native image and the native executable using mvn command
+ 
+<img width="452" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/fc8e289e-40e6-4193-b0b3-c6edf806e26f">
+
+./mvnw package -Pnative
+
+
+
+Prompt 2: how to build a docker file with Dockerfile.native-micro  and name it quarkus-native-micro
+
+docker build -f Dockerfile.native-micro -t quarkus-native-micro .
+
+Prompt3: 
+how to run a docker image with image name quarkus-native-micro 
+<img width="452" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/2bf25e77-b105-4f08-beda-9b4d0adb4517">
+
+docker run -p 8080:8080 quarkus-native-micro
