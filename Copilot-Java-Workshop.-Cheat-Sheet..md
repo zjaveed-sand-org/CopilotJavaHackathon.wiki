@@ -107,7 +107,7 @@ and the generated code is:
 
 Please also generate the test cases as we did in the last exercise. 
 
-### Task 4,5. 
+### 4,5. Tasks
 Please complete task 4 and 5 as they are very similar to task 3. 
 
 ### 6. Jokes creator
@@ -149,9 +149,7 @@ This task is very interesting as we will be calling an external api. Please try 
 Prompt: 
 `@workspace #file:DemoResource.java  create a new operation that take a Given a url as query parameter, parse it and return the protocol, host, port, path and query parameters. The response should be in Json format.`
 
-and the generated code is 
-   
-    
+and the generated code is   
 
     @GET
     @Path("/parseurl")
@@ -178,7 +176,9 @@ and the generated code is
 
 
 
-Test
+**Test**
+We have also generated the test case using GitHub Copilot. 
+
     @Test
     public void testParseUrlEndpoint () {
         given()
@@ -201,26 +201,39 @@ Test
     }
 
 
+### 8,9,10 Tasks:
+We are leaving these task as they are very similar. Please do complete using Prompts. 
 
-Docker Images: 
+### 11. Docker Images: 
+Use the Dockerfile provided to create a docker image of the application. In this case, the full content is provided, but in order build, run and test the docker image, you will use Copilot as well to generate the commands. 
+
+I have created a DOCKER.md file where we will document the steps to build the application (native), build the container image, yun the container and test the container.
+
+In this task, we need to find out the commands that can generate the native docker image of our application and run it. 
+
 Prompt 1: 
 `Build a Quarkus native image and the native executable using mvn command`
 
  
 <img width="800" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/fc8e289e-40e6-4193-b0b3-c6edf806e26f">
 
-    ./mvnw package -Pnative
+**This command is resource intensive. Please make it sure that you have enough resources to complete this.** 
+    ./mvn package -Pnative
 
-
+Once you have build the native image, we need to dockerize it. 
 
 Prompt 2: 
 `how to build a docker file with Dockerfile.native-micro  and name it quarkus-native-micro`
 
-docker build -f Dockerfile.native-micro -t quarkus-native-micro .
+    docker build -f Dockerfile.native-micro -t quarkus-native-micro .
 
-Prompt3: 
+This command will create the native docker image of our application and will name it as 'quarkus-native-micro'
+
+Prompt 3: 
 `how to run a docker image with image name quarkus-native-micro `
 
 <img width="800" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/2bf25e77-b105-4f08-beda-9b4d0adb4517">
 
-docker run -p 8080:8080 quarkus-native-micro
+    docker run -p 8080:8080 quarkus-native-micro
+
+Please test your application by opening it in any browser window. 
