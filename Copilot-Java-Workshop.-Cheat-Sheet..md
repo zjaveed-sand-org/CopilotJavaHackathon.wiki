@@ -1,42 +1,38 @@
+This lab is intended to use GitHub Copilot for Java API and test creation. A familiarity with Java, Maven is required. 
+The repository contains exercise files (exercisefiles) as well as complete solution (completesolution). Navigate to exercisefiles/quarkus/copilot-demo which contains our pom.xml file for maven goals and operations. 
+
+Before starting the lab, check the status of GitHub Copilot. 
+
+<img width="800" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/3e3d5ee6-1df3-4581-a5b8-7440db12021d">
+ 
 ### 1. Create the code to handle a simple GET request
-<img width="452" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/3e3d5ee6-1df3-4581-a5b8-7440db12021d">
-<img width="315" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/6b65a70e-4440-47d9-8acd-c2e41f532306">
-<img width="452" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/19e95063-ccf7-4c13-b64f-e137d3733c00">
-<img width="452" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/579959a7-ffa2-4c5e-9ac3-d8fb23e36b62">
-<img width="452" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/6fca545c-dc4a-43b1-a53e-c536e7461dfb">
+* To complete first task, open the DemoResourceTest.java file to see that we need to have an API with path hello. 
 
+<img width="800" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/579959a7-ffa2-4c5e-9ac3-d8fb23e36b62">
+
+* We have already commented the require task in DemoResource.java file. Just open the file and press enter where logic is written as Java Comments. 
+
+<img width="800" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/6b65a70e-4440-47d9-8acd-c2e41f532306">
+
+* GitHub Copilot will pass the context to GitHub LLM and will generate the code as per our logic. P
+
+<img width="800" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/19e95063-ccf7-4c13-b64f-e137d3733c00">
+
+* As a developer you are the pilot of the project. Please do sanity check and make sure that you understand the code.  We can now run the test by issuing maven command
+
+` mvn test `
+
+<img width="800" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/6fca545c-dc4a-43b1-a53e-c536e7461dfb">
+
+* Once our test is successful we can also do the hot deployment on by running the command. 
+
+` mvn quarkus:dev `
  
+<img width="800" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/e9eebb29-0e03-4588-ad46-6156ef26885c">
 
+* You can now test the new api in the browser by entering URL http://127.0.0.1:8080/hello?key=World. Please make sure that port 8080 is forwarded if you running in GitHub codespaces or in a devcontainer. 
 
-
-
-
-
-
-
- 
-
-
-
- 
-
-
-
- 
-
- 
-
-
-
-
-mvn quarkus:dev
- 
-<img width="452" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/e9eebb29-0e03-4588-ad46-6156ef26885c">
-<img width="452" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/fa38e47b-6d44-44c0-af73-8d6cd198e471">
-
-
-
- 
+<img width="800" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/fa38e47b-6d44-44c0-af73-8d6cd198e471">
 
 
 
