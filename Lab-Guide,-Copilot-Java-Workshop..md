@@ -3,7 +3,7 @@ The repository contains exercise files (exercisefiles) as well as complete solut
 
 Before starting the lab, check the status of GitHub Copilot. 
 
-<img width="800" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/3e3d5ee6-1df3-4581-a5b8-7440db12021d">
+<img width="800" alt="image" style="border: 2px solid grey;" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/3e3d5ee6-1df3-4581-a5b8-7440db12021d">
  
 ### 1. Create the code to handle a simple GET request
 * To complete first task, open the DemoResourceTest.java file to see that we need to have an API with path hello. 
