@@ -30,6 +30,7 @@ Before starting the lab, check the status of GitHub Copilot.
  
 <img width="800" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/e9eebb29-0e03-4588-ad46-6156ef26885c">
 
+
 * You can now test the new api in the browser by entering URL http://127.0.0.1:8080/hello?key=World. Please make sure that port 8080 is forwarded if you running in GitHub codespaces or in a devcontainer. 
 
 <img width="800" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/fa38e47b-6d44-44c0-af73-8d6cd198e471">
@@ -53,6 +54,7 @@ Before starting the lab, check the status of GitHub Copilot.
 <img width="800" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/d9c88aec-4b23-4fe0-bf9e-03c15611bcbe">
 
 * As a best practice we do need to create a test case for our newly created method. Again select the method and right click to Copilot->Generate Tests.  Copilot will generate the test and will try to automatically locate the Test file for the current java file and  on 'accept' click will insert code into the right file. 
+
 
 <img width="800" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/7b7d8841-e1fd-4177-92d3-ef9021f33533">
 
