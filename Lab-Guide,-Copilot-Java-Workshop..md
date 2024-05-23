@@ -5,6 +5,7 @@ Before starting the lab, check the status of GitHub Copilot.
 <kbd>
 <img width="800" alt="image" style="border: 2px solid grey;" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/3e3d5ee6-1df3-4581-a5b8-7440db12021d">
 </kbd>
+<br />
  
 ### 1. Create the code to handle a simple GET request
 * To complete first task, open the DemoResourceTest.java file to see that we need to have an API with path hello. 
@@ -12,18 +13,22 @@ Before starting the lab, check the status of GitHub Copilot.
 <kbd>
 <img width="800" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/579959a7-ffa2-4c5e-9ac3-d8fb23e36b62">
 </kbd>
+<br />
 
 * We have already commented the require task in DemoResource.java file. Just open the file and press enter where logic is written as Java Comments. 
 
 <kbd>
 <img width="800" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/6b65a70e-4440-47d9-8acd-c2e41f532306">
 </kbd>
+<br />
 
 * GitHub Copilot will pass the context to GitHub LLM and will generate the code as per our logic. P
 
 <kbd>
 <img width="800" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/19e95063-ccf7-4c13-b64f-e137d3733c00">
 </kbd>
+<br />
+
 * As a developer you are the pilot of the project. Please do sanity check and make sure that you understand the code.  We can now run the test by issuing maven command
 
 ` mvn test `
@@ -31,6 +36,8 @@ Before starting the lab, check the status of GitHub Copilot.
 <kbd>
 <img width="800" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/6fca545c-dc4a-43b1-a53e-c536e7461dfb">
 </kbd>
+<br />
+
 * Once our test is successful we can also do the hot deployment on by running the command. 
 
 ` mvn quarkus:dev `
@@ -38,12 +45,14 @@ Before starting the lab, check the status of GitHub Copilot.
 <kbd> 
 <img width="800" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/e9eebb29-0e03-4588-ad46-6156ef26885c">
 </kbd>
+<br />
 
 * You can now test the new api in the browser by entering URL http://127.0.0.1:8080/hello?key=World. Please make sure that port 8080 is forwarded if you running in GitHub codespaces or in a devcontainer. 
 
 <kbd>
 <img width="800" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/fa38e47b-6d44-44c0-af73-8d6cd198e471">
 </kbd>
+<br />
 
 **In this task we have experienced GitHub Copilot auto completion based on the logic written as comments.**
 
@@ -54,6 +63,7 @@ Before starting the lab, check the status of GitHub Copilot.
 <kbd> 
 <img width="800" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/ca88a8bc-7bc9-40de-8351-2e76de1baf2c">
 </kbd>
+<br />
 
 * GitHub Copilot Chat will explain what it is generating as a code and will generate the code along with import statements. Please use insert into file icon to insert the code at the cursor location on the right side of coding file, DemoResource.Java.
 
@@ -65,12 +75,14 @@ Before starting the lab, check the status of GitHub Copilot.
 <kbd>
 <img width="800" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/d9c88aec-4b23-4fe0-bf9e-03c15611bcbe">
 </kbd>
+<br />
 
 * As a best practice we do need to create a test case for our newly created method. Again select the method and right click to Copilot->Generate Tests.  Copilot will generate the test and will try to automatically locate the Test file for the current java file and  on 'accept' click will insert code into the right file. 
 
 <kbd>
 <img width="800" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/7b7d8841-e1fd-4177-92d3-ef9021f33533">
 </kbd>
+<br />
 
 * You can also ask copilot with the help of directives like @workspace and #file to ask where test cases are defined. 
 
@@ -80,13 +92,14 @@ Before starting the lab, check the status of GitHub Copilot.
 <kbd> 
 <img width="800" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/6e3c55bf-2ce3-4768-9022-3f35c495d491">
 </kbd>
+<br />
 
 * GitHub Copilot also tries to complete the processes by understanding the whole context. By keeping **DemoResource.Java** file open, open the test file and Copilot will automatically try to guess and generate the test methods. 
 
 <kbd> 
 <img width="800" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/e815dba2-b930-444b-8878-c51bf09ec336">
 </kbd>
-
+<br />
 
 
 ### 3. Validate the format of a Austrian phone
@@ -123,9 +136,11 @@ and the generated code is:
 ***
 
 Please also generate the test cases as we did in the last exercise. 
+<br />
 
 ### 4,5. Tasks
 Please complete task 4 and 5 as they are very similar to task 3. 
+<br />
 
 ### 6. Jokes creator
 Prompt: @workspace #file:DemoResource.java  Create a new operation that call the API https://api.chucknorris.io/jokes/random and return the joke. Add error handling and use API Url as variable.
@@ -157,6 +172,7 @@ Prompt: @workspace #file:DemoResource.java  Create a new operation that call the
 
 
 Please generate the test case as well. 
+<br />
 
 ### 7. URL parsing
 Given a url as query parameter, parse it and return the protocol, host, port, path and query parameters. The response should be in Json format.
@@ -234,6 +250,7 @@ Prompt 1:
 <kbd> 
 <img width="800" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/fc8e289e-40e6-4193-b0b3-c6edf806e26f">
 </kbd>
+<br />
 
 **This command is resource intensive. Please make it sure that you have enough resources to complete this.** 
     ./mvn package -Pnative
@@ -253,6 +270,11 @@ Prompt 3:
 <kbd>
 <img width="800" alt="image" src="https://github.com/zjaveed-sand-org/CopilotJavaHackathon/assets/6940132/2bf25e77-b105-4f08-beda-9b4d0adb4517">
 </kbd>
+.
+&nbsp;
+
+<br>
+
     docker run -p 8080:8080 quarkus-native-micro
 
 Please test your application by opening it in any browser window. 
